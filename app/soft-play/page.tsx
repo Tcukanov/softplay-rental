@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function SoftPlay() {
   return (
     <div className="container">
-      <PageTitle>SOFT PLAY PACKAGES</PageTitle>
+      <PageTitle>Soft Play Rental Packages in NYC &amp; NJ</PageTitle>
       <div className="pkg-list">
         {SOFT_PLAY.map((p) => (
           <PackageCard key={p.name} {...p} note={SOFT_PLAY_NOTE} />

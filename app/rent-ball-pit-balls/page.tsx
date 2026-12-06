@@ -15,13 +15,13 @@ export const metadata: Metadata = {
 export default function RentBallPitBalls() {
   return (
     <div className="container">
-      <PageTitle>NYC &amp; NJ Soft Play Rental - Your Partner for Memorable Events</PageTitle>
+      <PageTitle>Ball Pit Balls Rental in New York &amp; New Jersey</PageTitle>
       <div className="contact-grid" style={{ alignItems: "start" }}>
         <div style={{ position: "relative", aspectRatio: "1" }}>
           <Image src="/images/balls.jpg" alt="Close-up of many blue plastic balls clustered together." fill style={{ objectFit: "cover", borderRadius: 8 }} sizes="(max-width: 760px) 100vw, 50vw" />
         </div>
         <div>
-          <h4 style={{ fontSize: 22, marginTop: 0 }}>🎈 Ball Pit Balls Rental in New York &amp; New Jersey</h4>
+          <p style={{ fontSize: 22, marginTop: 0, fontFamily: "var(--heading)", fontWeight: 600 }}>🎈 NYC &amp; NJ Soft Play Rental – Your Partner for Memorable Events</p>
           <p>Create the ultimate soft-play experience with premium ball pit balls for rent anywhere in New York City and New Jersey!</p>
           <p>Whether you’re planning a kids’ birthday, baby shower, photo shoot, or corporate event, our colorful, sanitized ball pit balls can transform any space into a fun, picture-perfect setup.</p>
           <p>We offer commercial-grade, crush-proof ball pit balls in multiple color themes:</p>
@@ -38,7 +38,7 @@ export default function RentBallPitBalls() {
       </div>
 
       <div className="prose">
-        <h3>📦 Available Quantities</h3>
+        <h2>📦 Available Quantities</h2>
         <p>No order is too small or too large!<br />We rent from 500 balls to over 50,000 balls for large-scale setups.</p>
         <p>Ideal for:</p>
         <ul>
@@ -48,7 +48,7 @@ export default function RentBallPitBalls() {
           <li>Brand activations &amp; photo sets</li>
           <li>School &amp; community events</li>
         </ul>
-        <h3>🚚 Delivery Across NY &amp; NJ</h3>
+        <h2>🚚 Delivery Across NY &amp; NJ</h2>
         <p>We deliver and pick up directly to your location anywhere in:</p>
         <p>New York City, Brooklyn, Queens, Bronx, Long Island, Staten Island, Hoboken, Jersey City, Newark, and beyond.</p>
         <p>Fast delivery, easy setup, and flexible scheduling 7 days a week.</p>

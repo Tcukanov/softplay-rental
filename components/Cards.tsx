@@ -30,7 +30,7 @@ export function PackageCard({
         </div>
       )}
       <div className="card-body">
-        <h4>{name}</h4>
+        <h2>{name}</h2>
         {price && <p className="price">{price}</p>}
         {prices?.map((p) => (
           <p className="price" key={p}>{p}</p>

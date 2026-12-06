@@ -14,7 +14,7 @@ const PHOTOS = Array.from({ length: 16 }, (_, i) => `/images/gallery-${String(i 
 export default function Gallery() {
   return (
     <div className="container">
-      <PageTitle>Gallery</PageTitle>
+      <PageTitle>Soft Play &amp; Ball Pit Party Gallery</PageTitle>
       <p style={{ textAlign: "center" }}>If you like any photo from the gallery, you can book it with no extra charge.</p>
       <h2 className="section-title" style={{ marginTop: 30 }}>Photo Gallery</h2>
       <div className="gallery">

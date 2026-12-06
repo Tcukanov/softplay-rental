@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function BookNow() {
   return (
     <div className="container">
-      <PageTitle>Connect With Us</PageTitle>
+      <PageTitle>Book Your Soft Play Rental</PageTitle>
       <h3 style={{ textAlign: "center", fontFamily: "var(--sans)", color: "grey", fontWeight: 400 }}>
         Start your booking by calling (929) 290-9469 or submitting the form below.
       </h3>

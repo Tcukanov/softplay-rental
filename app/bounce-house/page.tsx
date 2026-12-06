@@ -13,7 +13,7 @@ export default function BounceHouse() {
   return (
     <div className="container">
       {/* The live page's H1 is the first bounce house name */}
-      <h1 className="page-title">{BOUNCE_HOUSES[0].name}</h1>
+      <h1 className="page-title">Bounce House Rental in NYC &amp; NJ</h1>
       <div className="pkg-list">
         {BOUNCE_HOUSES.map((b) => (
           <PackageCard key={b.name} {...b} intro={null} cta="BOOK NOW" />

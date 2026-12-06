@@ -78,7 +78,7 @@ h1, h2, h3, h4 { font-family: var(--heading); font-weight: 600; line-height: 1.2
 .card-img { position: relative; aspect-ratio: 4 / 3; background: var(--soft); }
 .card-img img { object-fit: cover; }
 .card-body { padding: 22px; display: flex; flex-direction: column; flex: 1; }
-.card-body h4 { font-size: 20px; margin: 0 0 8px; }
+.card-body h2, .card-body h4 { font-size: 20px; margin: 0 0 8px; }
 .card-body .price { font-weight: 700; color: var(--blue); margin: 0; }
 .card-body .subtitle { margin: 8px 0 0; }
 .card-body .includes { margin: 12px 0 4px; font-weight: 700; }
@@ -95,7 +95,7 @@ h1, h2, h3, h4 { font-family: var(--heading); font-weight: 600; line-height: 1.2
 .pkg-list .card:nth-child(even) .card-img { order: 2; }
 .pkg-list .card-img { aspect-ratio: 1; }
 .pkg-list .card-body { align-items: center; text-align: center; padding: 0; }
-.pkg-list .card-body h4 { font-size: 30px; margin-bottom: 16px; }
+.pkg-list .card-body h2, .pkg-list .card-body h4 { font-size: 30px; margin-bottom: 16px; }
 .pkg-list .card-body .price { color: var(--blue); font-size: 22px; font-weight: 600; }
 .pkg-list .card-body .includes { font-weight: 400; font-style: italic; }
 .pkg-list .card-body ul { text-align: left; font-size: 17px; margin-bottom: 20px; }

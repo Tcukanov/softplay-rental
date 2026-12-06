@@ -17,7 +17,7 @@ export default function ContactUs() {
       <PageTitle>Contact Us</PageTitle>
       <div className="contact-grid">
         <div>
-          <h4>Contact inforamtion</h4>
+          <h4>Contact information</h4>
           <p>
             <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
             <br />

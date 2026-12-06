@@ -49,7 +49,7 @@ export default function Home() {
           <Image src="/images/hero.jpg" alt="Pink soft play area with a ball pit and slide" fill priority sizes="(max-width: 760px) 100vw, 55vw" />
         </div>
         <div className="hero-text">
-          <h2 className="eyebrow">Welcome</h2>
+          <p className="eyebrow">Welcome</p>
           <h1>NYC AND NJ SOFT PLAY RENTAL - Ball pit rental, Bounce house Rental</h1>
           <p className="tagline">&quot;Plan Today, Soft Play Tomorrow!&quot;</p>
           <div>

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function BallPits() {
   return (
     <div className="container">
-      <PageTitle>ball pit package</PageTitle>
+      <PageTitle>Ball Pit Rental Packages in NYC &amp; NJ</PageTitle>
       <div className="pkg-list">
         {BALL_PITS.map((p) => (
           <PackageCard key={p.name} {...p} intro={p.intro ?? null} cta="BOOK NOW" />
