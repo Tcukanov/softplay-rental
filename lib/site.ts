@@ -12,6 +12,8 @@ export const SITE = {
     "December Promotion-Get a Free decal customization with Medium or large-Sized Package",
   ga4: "G-LBFEJFGTBK",
   googleAds: "AW-16485477463",
+  /** Second Google Ads tag, loaded on the GoDaddy home page via an embed */
+  googleAds2: "AW-11404130219",
   honeybookPid: "66ecfa7460fe58002c3ab66d",
 };
 

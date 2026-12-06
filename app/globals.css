@@ -105,6 +105,12 @@ h1, h2, h3, h4 { font-family: var(--heading); font-weight: 600; line-height: 1.2
 .gallery { columns: 3 280px; column-gap: 16px; }
 .gallery img { width: 100%; height: auto; margin-bottom: 16px; border-radius: 6px; break-inside: avoid; }
 
+/* Instagram */
+.ig-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-bottom: 30px; }
+.ig-grid img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 4px; transition: opacity .2s; }
+.ig-grid a:hover img { opacity: .8; }
+@media (max-width: 760px) { .ig-grid { grid-template-columns: repeat(3, 1fr); } }
+
 /* FAQ */
 .faq details { border-bottom: 1px solid var(--line); padding: 18px 0; }
 .faq summary { cursor: pointer; font-family: var(--heading); font-size: 19px; font-weight: 700; }

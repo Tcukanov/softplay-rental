@@ -38,6 +38,9 @@ const FAVORITES = [
   "/images/bp-flower.jpg",
 ];
 
+// Latest posts from @softplayrentalnyc, saved from the GoDaddy Instagram widget (Dec 2026).
+const INSTAGRAM = Array.from({ length: 12 }, (_, i) => `/images/ig-${String(i + 1).padStart(2, "0")}.jpg`);
+
 export default function Home() {
   return (
     <>
@@ -84,6 +87,13 @@ export default function Home() {
 
       <section className="section container" style={{ textAlign: "center" }}>
         <h2 className="section-title">Instagram</h2>
+        <div className="ig-grid">
+          {INSTAGRAM.map((src) => (
+            <a key={src} href={SITE.instagram} target="_blank" rel="noopener" aria-label="View on Instagram">
+              <Image src={src} alt="Soft play setup from our Instagram" width={400} height={400} sizes="(max-width: 760px) 33vw, 200px" />
+            </a>
+          ))}
+        </div>
         <a href={SITE.instagram} className="btn" target="_blank" rel="noopener">Follow me on Instagram</a>
       </section>
     </>
