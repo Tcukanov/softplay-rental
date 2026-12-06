@@ -16,7 +16,7 @@ export default function Footer() {
           </p>
         </div>
         <div>
-          <h4>Areas We Serve:</h4>
+          <h4>Areas We Serve</h4>
           <p>
             <strong>NYC :</strong> {AREAS.nyc}
           </p>
@@ -25,7 +25,7 @@ export default function Footer() {
           </p>
         </div>
         <div>
-          <h4>PARTNERS:</h4>
+          <h4>Partners</h4>
           <ul>
             {PARTNERS.map((p) => (
               <li key={p.href}>

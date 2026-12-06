@@ -25,21 +25,21 @@ export const NAV = [
 ];
 
 export const AREAS = {
-  nyc: "Manhattan, Brooklyn, The Bronx, Queens, Staten Island, Long Island, WETCHESTER, ROCKLAND",
-  nj: "Sussex, Passaic, Bergen, Hudson, Morris, Essex, Union, Warren, Hunterdon,Middlesex, Mercer, Monmouth",
+  nyc: "Manhattan, Brooklyn, The Bronx, Queens, Staten Island, Long Island, Westchester, Rockland",
+  nj: "Sussex, Passaic, Bergen, Hudson, Morris, Essex, Union, Warren, Hunterdon, Middlesex, Mercer, Monmouth",
 };
 
 export const PARTNERS = [
-  { label: "SOFTPLAynyc.com", href: "https://softplaynyc.com" },
+  { label: "softplaynyc.com", href: "https://softplaynyc.com" },
   { label: "ballpitrental.com", href: "https://ballpitrental.com" },
-  { label: "MINIGOLF-RENTAL.COM", href: "https://minigolf-rental.com" },
-  { label: "LEDSCREEN-RENTAL.COM", href: "https://ledscreen-rental.com" },
+  { label: "minigolf-rental.com", href: "https://minigolf-rental.com" },
+  { label: "ledscreen-rental.com", href: "https://ledscreen-rental.com" },
 ];
 
 export const FOOTER_LINKS = [
   { href: "/waiver", label: "Waiver" },
-  { href: "/rent-ball-pit-balls", label: "RENT BALL PIT BALLS" },
-  { href: "/white-bounce-house-rental", label: "white bounce house rental" },
+  { href: "/rent-ball-pit-balls", label: "Rent Ball Pit Balls" },
+  { href: "/white-bounce-house-rental", label: "White Bounce House Rental" },
 ];
 
 /** Every public URL of the old GoDaddy site — keep these exactly. */
