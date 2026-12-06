@@ -1,0 +1,60 @@
+export const SITE = {
+  url: "https://softplay-rental.com",
+  name: "NYC & NJ Soft Play Rental",
+  legalName: "NYC KIDS PARTY ENTERTAINMENT INC",
+  phoneDisplay: "(929) 290 – 9469",
+  phoneHref: "tel:+19292909469",
+  email: "info@softplay-rental.com",
+  instagram: "https://www.instagram.com/softplayrentalnyc",
+  instagramHandle: "@softplayrentalnyc",
+  facebook: "https://www.facebook.com/kidspartyentertainment.nyc",
+  promo:
+    "December Promotion-Get a Free decal customization with Medium or large-Sized Package",
+  ga4: "G-LBFEJFGTBK",
+  googleAds: "AW-16485477463",
+  honeybookPid: "66ecfa7460fe58002c3ab66d",
+};
+
+export const NAV = [
+  { href: "/", label: "Home" },
+  { href: "/packages", label: "PACKAGES" },
+  { href: "/faq", label: "FAQ" },
+  { href: "/gallery", label: "Gallery" },
+  { href: "/contact-us", label: "Contact US" },
+  { href: "/book-now", label: "BOOK NOW" },
+];
+
+export const AREAS = {
+  nyc: "Manhattan, Brooklyn, The Bronx, Queens, Staten Island, Long Island, WETCHESTER, ROCKLAND",
+  nj: "Sussex, Passaic, Bergen, Hudson, Morris, Essex, Union, Warren, Hunterdon,Middlesex, Mercer, Monmouth",
+};
+
+export const PARTNERS = [
+  { label: "SOFTPLAynyc.com", href: "https://softplaynyc.com" },
+  { label: "ballpitrental.com", href: "https://ballpitrental.com" },
+  { label: "MINIGOLF-RENTAL.COM", href: "https://minigolf-rental.com" },
+  { label: "LEDSCREEN-RENTAL.COM", href: "https://ledscreen-rental.com" },
+];
+
+export const FOOTER_LINKS = [
+  { href: "/waiver", label: "Waiver" },
+  { href: "/rent-ball-pit-balls", label: "RENT BALL PIT BALLS" },
+  { href: "/white-bounce-house-rental", label: "white bounce house rental" },
+];
+
+/** Every public URL of the old GoDaddy site — keep these exactly. */
+export const ROUTES = [
+  "/",
+  "/packages",
+  "/soft-play",
+  "/ball-pits",
+  "/bounce-house",
+  "/white-bounce-house-rental",
+  "/rent-ball-pit-balls",
+  "/faq",
+  "/gallery",
+  "/contact-us",
+  "/book-now",
+  "/waiver",
+  "/thank-you",
+];
