@@ -4,6 +4,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Analytics from "@/components/Analytics";
 import { AREAS, SITE } from "@/lib/site";
+import { BALL_PITS, BOUNCE_HOUSES, SOFT_PLAY } from "@/lib/packages";
 import "./globals.css";
 
 const heading = Fraunces({ subsets: ["latin"], variable: "--font-heading", axes: ["SOFT", "opsz"] });
@@ -15,21 +16,59 @@ export const metadata: Metadata = {
   openGraph: { siteName: SITE.name, type: "website", locale: "en_US" },
 };
 
+/** First dollar amount in a price string: "$599.99" -> "599.99". */
+const amount = (p: string) => p.match(/\$([\d,]+(?:\.\d+)?)/)?.[1].replace(",", "");
+
+const offers = [
+  ...SOFT_PLAY.map((p) => ({ name: p.name, price: p.price, category: "Soft play rental" })),
+  ...BALL_PITS.map((p) => ({ name: p.name, price: p.price, category: "Ball pit rental" })),
+  ...BOUNCE_HOUSES.map((p) => ({ name: p.name, price: p.prices[0], category: "Bounce house rental" })),
+]
+  .filter((o) => amount(o.price))
+  .map((o) => ({
+    "@type": "Offer",
+    category: o.category,
+    price: amount(o.price),
+    priceCurrency: "USD",
+    itemOffered: { "@type": "Service", name: o.name },
+  }));
+
 const localBusiness = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
+  "@id": `${SITE.url}/#business`,
   name: SITE.name,
   legalName: SITE.legalName,
+  description:
+    "Soft play, ball pit and white bounce house rentals for kids' parties and events in New York City and New Jersey. Delivery, setup and breakdown by our team.",
   url: SITE.url,
   logo: `${SITE.url}/images/logo.png`,
   image: `${SITE.url}/images/hero.jpg`,
   telephone: "+1-929-290-9469",
   email: SITE.email,
-  priceRange: "$199 - $1000",
+  priceRange: "$250 - $1000",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "New York",
+    addressRegion: "NY",
+    postalCode: "10019",
+    addressCountry: "US",
+  },
+  openingHoursSpecification: {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+    opens: "09:00",
+    closes: "18:00",
+  },
   areaServed: [
     ...AREAS.nyc.split(",").map((s) => s.trim()),
     ...AREAS.nj.split(",").map((s) => `${s.trim()} County, NJ`),
   ],
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Soft play, ball pit and bounce house rentals",
+    itemListElement: offers,
+  },
   sameAs: [SITE.instagram, SITE.facebook],
 };
 

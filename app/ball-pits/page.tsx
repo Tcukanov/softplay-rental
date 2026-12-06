@@ -3,9 +3,9 @@ import { PackageCard, PageTitle } from "@/components/Cards";
 import { BALL_PITS } from "@/lib/packages";
 
 export const metadata: Metadata = {
-  title: "Ball Pits",
+  title: "Ball Pit Rental NYC & NJ – From $349 With 1,500+ Balls",
   description:
-    "Discover top-quality ball pit rental packages for parties in NYC & NJ. Fun, safety, and customization options await!",
+    "White, flower and circle ball pit rentals for parties in NYC & NJ. 5x5 ball pit with 1,500 anti-microbial balls and slide from $349; larger pits up to 3,500 balls. Choose your accent colors.",
   alternates: { canonical: "/ball-pits" },
 };
 

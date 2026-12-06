@@ -3,7 +3,9 @@ import { PackageCard, PageTitle } from "@/components/Cards";
 import { SOFT_PLAY, SOFT_PLAY_NOTE } from "@/lib/packages";
 
 export const metadata: Metadata = {
-  title: "Soft Play",
+  title: "Soft Play Rental NYC & NJ – Sets From $449 for 6–25 Kids",
+  description:
+    "Soft play rental packages for toddler parties in NYC & NJ: small sets from $449 (up to 6 kids), medium from $599.99 (up to 15), deluxe $1000 (up to 25). 4 hours of play, setup included.",
   alternates: { canonical: "/soft-play" },
 };
 

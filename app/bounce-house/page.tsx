@@ -3,9 +3,9 @@ import { PackageCard } from "@/components/Cards";
 import { BOUNCE_HOUSES } from "@/lib/packages";
 
 export const metadata: Metadata = {
-  title: "Bounce House",
+  title: "Bounce House Rental NYC & NJ – Toddler & Slide Houses From $250",
   description:
-    "Bounce house rental services in NYC & NJ. Explore our packages for toddlers and soft play rentals. Book now for your next event!",
+    "White toddler, large and slide bounce houses for rent in NYC & NJ from $250, or add one to any soft play set from $99. Up to 4 hours, blower and tarp included.",
   alternates: { canonical: "/bounce-house" },
 };
 
