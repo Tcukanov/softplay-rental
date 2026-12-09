@@ -6,7 +6,7 @@ import { SITE } from "@/lib/site";
 export const metadata: Metadata = {
   title: { absolute: "Soft Play & Ball Pit Rental NYC & NJ | Packages From $349" },
   description:
-    "Soft play, ball pit & bounce house rentals for kids' parties in NYC & NJ. Ball pits from $349, soft play sets from $449. We deliver & set up. 1,000+ parties.",
+    "Soft play, ball pit & bounce house rentals for kids' parties in NYC & NJ. 5.0★ on Google. Ball pits from $349, soft play from $449. We deliver & set up.",
   alternates: { canonical: "/" },
 };
 

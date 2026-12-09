@@ -203,13 +203,13 @@ export const BOUNCE_HOUSES: BounceHouse[] = [
     name: "White Large Bounce House",
     prices: ["$350.00", "$250.00 (Add on to any soft play area)", "A travel fee will apply"],
     image: "/images/bh-white-large.jpg",
-    lines: ["13 x 13 x 10 ft White Toddler Bounce House", BH_INCLUDES, "Max weight 200 lbs or 4-5 children at a time", "Recommended for ages 3-8 years old", "Children must be supervised by an adult at all times"],
+    lines: ["13 x 13 x 10 ft White Large Bounce House", BH_INCLUDES, "Max weight 200 lbs or 4-5 children at a time", "Recommended for ages 3-8 years old", "Children must be supervised by an adult at all times"],
   },
   {
     name: "White Huge Bounce House With Slide",
     prices: ["$500.00", "$400.00 (Add on to any soft play area)", "A travel fee will apply"],
     image: "/images/bh-white-huge.jpg",
-    lines: ["13 x 13 x 13 ft White Toddler Bounce House", BH_INCLUDES, "Max weight 350 lbs or 7-9 children at a time", "Recommended for ages 3-8 years old", "Children must be supervised by an adult at all times"],
+    lines: ["13 x 13 x 13 ft White Bounce House with Slide", BH_INCLUDES, "Max weight 350 lbs or 7-9 children at a time", "Recommended for ages 3-8 years old", "Children must be supervised by an adult at all times"],
   },
   {
     name: "Bubble House",
