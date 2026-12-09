@@ -47,13 +47,17 @@ const localBusiness = {
   telephone: "+1-929-290-9469",
   email: SITE.email,
   priceRange: "$250 - $1000",
+  // Must match the Google Business Profile that links to this site.
   address: {
     "@type": "PostalAddress",
-    addressLocality: "New York",
-    addressRegion: "NY",
-    postalCode: "10019",
+    streetAddress: "500 Plaza Dr",
+    addressLocality: "Secaucus",
+    addressRegion: "NJ",
+    postalCode: "07094",
     addressCountry: "US",
   },
+  geo: { "@type": "GeoCoordinates", latitude: 40.7878337, longitude: -74.0449298 },
+  hasMap: "https://www.google.com/maps?cid=5343300494145838014",
   openingHoursSpecification: {
     "@type": "OpeningHoursSpecification",
     dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],

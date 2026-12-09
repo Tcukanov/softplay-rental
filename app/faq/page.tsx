@@ -40,7 +40,7 @@ const FAQ: { q: string; a: string[] }[] = [
   {
     q: "Which areas do you deliver to?",
     a: [
-      `We deliver and set up across New York City and nearby: ${AREAS.nyc}. In New Jersey we serve ${AREAS.nj} counties. We are based in Manhattan (10019), and the delivery fee depends on distance.`,
+      `We deliver and set up across New York City and nearby: ${AREAS.nyc}. In New Jersey we serve ${AREAS.nj} counties. We have locations in Manhattan and Secaucus, NJ, and the delivery fee depends on distance.`,
     ],
   },
   {
@@ -64,7 +64,7 @@ const FAQ: { q: string; a: string[] }[] = [
   {
     q: "Delivery fee?",
     a: [
-      "There is a delivery fee for every rental, and it will vary on location/distance from our location in 10019. If there will be any restrictions that may delay set up (like stairs, elevators, lack of parking within 20 yards, etc.) please let us know prior to the event so that we may plan accordingly.",
+      "There is a delivery fee for every rental, and it will vary on location/distance from our locations in Manhattan and Secaucus, NJ. If there will be any restrictions that may delay set up (like stairs, elevators, lack of parking within 20 yards, etc.) please let us know prior to the event so that we may plan accordingly.",
     ],
   },
   {
