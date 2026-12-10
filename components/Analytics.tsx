@@ -10,9 +10,12 @@ export default function Analytics() {
         {`window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
-gtag('config', '${SITE.ga4}');
-gtag('config', '${SITE.googleAds}');
-gtag('config', '${SITE.googleAds2}');`}
+// Only count the real domain: not localhost, vercel.app or preview deployments.
+if (location.hostname === '${new URL(SITE.url).hostname}') {
+  gtag('config', '${SITE.ga4}');
+  gtag('config', '${SITE.googleAds}');
+  gtag('config', '${SITE.googleAds2}');
+}`}
       </Script>
     </>
   );
