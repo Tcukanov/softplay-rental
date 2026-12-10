@@ -7,6 +7,9 @@ export const metadata: Metadata = {
   description:
     "Discover top-notch soft play rental services for unforgettable kids' parties! Explore our ball pit and bounce house rentals today!",
   alternates: { canonical: "/thank-you" },
+  // Shown after a booking form: keep it out of Google so searchers can't land
+  // on it (and set off form-submit conversions in Google Ads / GA4).
+  robots: { index: false, follow: true },
 };
 
 export default function ThankYou() {
