@@ -3,14 +3,14 @@ import Image from "next/image";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "white bounce house rental",
+  title: "White Bounce House Rental NYC & NJ – From $250",
   description:
     "Rent our luxury white bounce house in NYC for unforgettable events. Perfect for parties, weddings, and photo shoots. Book now!",
   alternates: { canonical: "/white-bounce-house-rental" },
 };
 
 const FAQ = [
-  ["How much does a white bounce house rental cost?", "White bounce house rentals typically start at $399 and vary depending on size, location, and event duration."],
+  ["How much does a white bounce house rental cost?", "White bounce house rentals start at $250 for a toddler bounce house. The white large bounce house is $350 and the huge white bounce house with slide is $500, or add one to a soft play set from $99. A travel fee depends on your location."],
   ["Are white bounce houses safe?", "Yes. All of our bounce houses are professionally cleaned, sanitized, inspected, and installed according to safety guidelines."],
   ["Can white bounce houses be used indoors?", "Absolutely. Many clients rent our white bounce houses for indoor venues, event spaces, and banquet halls."],
   ["Do you deliver and set up?", "Yes. Our team handles delivery, setup, safety checks, and pickup."],
@@ -72,9 +72,11 @@ export default function WhiteBounceHouse() {
           <tr><th>Package</th><th>Includes</th><th>Starting Price</th></tr>
         </thead>
         <tbody>
-          <tr><td>Small White Bounce House</td><td>Delivery, setup, pickup</td><td>From $399</td></tr>
-          <tr><td>Premium White Bounce House</td><td>Delivery, setup, pickup</td><td>From $599</td></tr>
-          <tr><td>Luxury Event Package</td><td>Bounce house + decorations</td><td>From $999</td></tr>
+          <tr><td>White Toddler Bounce House (9 × 9 ft)</td><td>Delivery, setup, pickup</td><td>$250</td></tr>
+          <tr><td>White Large Bounce House (13 × 13 ft)</td><td>Delivery, setup, pickup</td><td>$350</td></tr>
+          <tr><td>White Huge Bounce House With Slide (13 × 13 ft)</td><td>Delivery, setup, pickup</td><td>$500</td></tr>
+          <tr><td>Add to any soft play set</td><td>Bounce house next to your soft play area</td><td>From $99</td></tr>
+          <tr><td>Luxury Event Package</td><td>Bounce house + decorations</td><td>Ask for a quote</td></tr>
         </tbody>
       </table>
       <p>Pricing may vary based on location, event duration, and availability.</p>

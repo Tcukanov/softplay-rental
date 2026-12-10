@@ -72,7 +72,7 @@ const FAQ: { q: string; a: string[] }[] = [
     a: [
       "Our Soft Play packages are designed for ages 5 and under.",
       "Adults may enter the play areas (without shoes) but may not sit/play on the equipment (excluding floor mats and extra-large ball pits). They should only be in there to support and supervise the little ones.",
-      "Our large bounce houses are for ages 2-10, and our toddler bounce houses are for ages 2-6.  Most inflatable safety experts agree that children under the age of 2 should not be on inflatables; they are not made for this age.",
+      "Our toddler bounce houses are recommended for ages 1–4, and our large, slide and bubble bounce houses for ages 3–8. Children must be supervised by an adult at all times.",
     ],
   },
   {
