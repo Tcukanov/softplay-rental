@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PageTitle } from "@/components/Cards";
 
 export const metadata: Metadata = {
-  title: "Waiver",
+  title: "Rental Waiver & Play Rules – NYC & NJ Soft Play Rental",
   description:
     "Sign the waiver liability for NYC kids party equipment to ensure a safe soft play rental experience.",
   alternates: { canonical: "/waiver" },
@@ -21,7 +21,7 @@ const List = ({ items }: { items: string[] }) => (
 export default function Waiver() {
   return (
     <div className="container prose">
-      <PageTitle>WAIVER</PageTitle>
+      <PageTitle>Rental Waiver &amp; Play Rules</PageTitle>
       <p><strong>{CO}</strong></p>
       <p><strong>WAIVER FOR ALL PLAY AREAS AND BOUNCERS</strong></p>
       <p>Please read carefully.</p>
@@ -90,10 +90,10 @@ export default function Waiver() {
       <p>I acknowledge risks including (but not limited to): choking hazards, falls, injuries, or other accidents. I participate voluntarily and assume all risks.</p>
       <p>By submitting this form, I confirm I have read, understood, and agreed to all terms.</p>
 
-      <h2>BOUNCERS</h2>
+      <h2>Bouncers</h2>
       <h3>Rental Agreement and Liability Waiver</h3>
       <p>The Renter is responsible for ensuring all safety precautions are followed.</p>
-      <h3>Rules:</h3>
+      <h3>Rules</h3>
       <List
         items={[
           "Age limit: 5 years old (no adults)",

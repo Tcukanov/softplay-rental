@@ -113,7 +113,7 @@ export default function WhiteBounceHouse() {
       <h2>Book Your White Bounce House Rental Today</h2>
       <p>Looking for a luxury white bounce house rental in NYC or New Jersey? Contact us today for pricing, availability, and a free quote.</p>
       <p>Call us or submit an inquiry online to reserve your date.</p>
-      <p><Link href="/book-now" className="btn">BOOK NOW</Link></p>
+      <p><Link href="/book-now" className="btn">Book now</Link></p>
       <div style={{ position: "relative", aspectRatio: "16 / 15", marginTop: 30 }}>
         <Image src="/images/white-bounce.jpg" alt="White bounce house rental in NYC" fill style={{ objectFit: "cover", borderRadius: 8 }} sizes="(max-width: 860px) 100vw, 820px" />
       </div>

@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { PageTitle } from "@/components/Cards";
 import HoneyBookForm from "@/components/HoneyBookForm";
+import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "BOOK NOW",
+  title: "Book a Soft Play, Ball Pit or Bounce House Rental – NYC & NJ",
   description:
-    "Soft play rental services in NYC & NJ. Book your ball pit rental or bounce house rental today for a fun-filled experience!",
+    "Check your party date for soft play, ball pit and bounce house rentals in NYC & NJ. Call (929) 290-9469 or send the form and we'll confirm availability.",
   alternates: { canonical: "/book-now" },
 };
 
@@ -13,9 +14,9 @@ export default function BookNow() {
   return (
     <div className="container">
       <PageTitle>Book Your Soft Play Rental</PageTitle>
-      <h3 style={{ textAlign: "center", fontFamily: "var(--sans)", color: "grey", fontWeight: 400 }}>
-        Start your booking by calling (929) 290-9469 or submitting the form below.
-      </h3>
+      <p className="lead">
+        Start your booking by calling <a href={SITE.phoneHref}>{SITE.phoneDisplay}</a> or sending the form below.
+      </p>
       <HoneyBookForm placement={1} />
     </div>
   );

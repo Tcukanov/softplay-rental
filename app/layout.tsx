@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { DM_Sans, Fraunces } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import CallBar from "@/components/CallBar";
 import Analytics from "@/components/Analytics";
 import { AREAS, SITE } from "@/lib/site";
 import { BALL_PITS, BOUNCE_HOUSES, SOFT_PLAY } from "@/lib/packages";
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: SITE.name,
   openGraph: { siteName: SITE.name, type: "website", locale: "en_US" },
+  twitter: { card: "summary_large_image" },
 };
 
 /** First dollar amount in a price string: "$599.99" -> "599.99". */
@@ -87,6 +89,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main>{children}</main>
         <Footer />
+        <CallBar />
         <Analytics />
       </body>
     </html>

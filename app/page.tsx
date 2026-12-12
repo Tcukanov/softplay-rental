@@ -2,6 +2,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { SITE } from "@/lib/site";
+import {
+  AREA_LIST, FAQ, GALLERY, HERO, PRICES, RATING, REVIEW_SLOTS, REVIEWS, STEPS, WHY,
+} from "@/lib/home";
+import { ArrowIcon, CheckIcon, InstagramIcon, PhoneIcon, PinIcon, Stars } from "@/components/icons";
+import s from "./home.module.css";
 
 export const metadata: Metadata = {
   title: { absolute: "Soft Play & Ball Pit Rental NYC & NJ | Packages From $349" },
@@ -10,91 +15,214 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-const FEATURES = [
-  {
-    title: "Fully Insured Company",
-    text: "If your venue requests liability insurance, we would be happy to provide it.",
-    image: "/images/why-insured.jpg",
-  },
-  {
-    title: "Anti-microbial Pit Balls",
-    text: "We are using anti-microbial plastic balls for our ball pits. It's really important to keep kids safe and healthy.",
-    image: "/images/why-balls.jpg",
-  },
-  {
-    title: "Over +1000 Parties Made",
-    text: "For the last 5 years, we can proudly say that our company has hosted over a thousand parties.",
-    image: "/images/why-parties.jpg",
-  },
-];
-
-const FAVORITES = [
-  "/images/home-g1.jpg",
-  "/images/sp-white-toddler.jpg",
-  "/images/bp-circle.jpg",
-  "/images/home-g2.jpg",
-  "/images/sp-medium-pastel.jpg",
-  "/images/sp-deluxe-pink.jpg",
-  "/images/bp-flower.jpg",
-];
-
-// Latest posts from @softplayrentalnyc, saved from the GoDaddy Instagram widget (Dec 2026).
-const INSTAGRAM = Array.from({ length: 9 }, (_, i) => `/images/ig-${String(i + 1).padStart(2, "0")}.jpg`);
+// Marked review placeholders show only while developing; the live site never shows them.
+const SHOW_PLACEHOLDERS = process.env.NODE_ENV !== "production";
 
 export default function Home() {
   return (
     <>
-      <section className="hero">
-        <div className="hero-img">
-          <Image src="/images/hero.jpg" alt="Pink soft play area with a ball pit and slide" fill priority sizes="(max-width: 760px) 100vw, 55vw" />
-        </div>
-        <div className="hero-text">
-          <p className="eyebrow">Welcome</p>
-          <h1>NYC AND NJ SOFT PLAY RENTAL - Ball pit rental, Bounce house Rental</h1>
-          <p className="tagline">&quot;Plan Today, Soft Play Tomorrow!&quot;</p>
+      {/* Hero */}
+      <section className={s.hero}>
+        <div className={`container ${s.heroGrid}`}>
           <div>
-            <Link href="/packages" className="btn">PACKAGES</Link>
+            <p className="eyebrow">Kids&apos; party rentals · NYC &amp; NJ</p>
+            <h1 className={s.h1}>{HERO.title}</h1>
+            <p className={s.lead}>{HERO.lead}</p>
+            <div className={s.actions}>
+              <Link href="/book-now" className="btn">Check availability</Link>
+              <a href={SITE.phoneHref} className="btn btn-secondary">
+                <PhoneIcon size={18} /> Call {SITE.phoneDisplay}
+              </a>
+            </div>
+            <a href={RATING.href} className={s.rating} target="_blank" rel="noopener">
+              <Stars className={s.stars} />
+              <span><strong>{RATING.score}</strong> on Google · {RATING.count} reviews</span>
+            </a>
+          </div>
+          <div className={s.heroMedia}>
+            <div className={s.heroImg}>
+              <Image src="/images/hero.jpg" alt="Pink soft play set by a window overlooking Manhattan" fill priority sizes="(max-width: 900px) 100vw, 50vw" />
+            </div>
+            <div className={s.heroNote}>
+              <strong>Delivered &amp; set up</strong>
+              <span>in about 40 minutes</span>
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="section container">
-        <h2 className="section-title">WHY CHOOSE US?</h2>
-        <div className="features">
-          {FEATURES.map((f) => (
-            <div className="feature" key={f.title}>
-              <div className="feature-img">
-                <Image src={f.image} alt={f.title} fill sizes="(max-width: 760px) 100vw, 33vw" />
-              </div>
-              <h4>{f.title}</h4>
-              <p>{f.text}</p>
+      {/* Prices */}
+      <section className={s.section}>
+        <div className="container">
+          <div className={s.sectionHead}>
+            <div>
+              <p className="eyebrow">Packages</p>
+              <h2 className={s.h2}>Pick your setup</h2>
             </div>
-          ))}
+            <Link href="/packages" className="quiet">See all packages <ArrowIcon /></Link>
+          </div>
+          <div className={s.priceGrid}>
+            {PRICES.map((p) => (
+              <Link key={p.href} href={p.href} className={s.priceCard}>
+                <div className={s.priceImg}>
+                  <Image src={p.image} alt={p.alt} fill sizes="(max-width: 760px) 120px, 33vw" />
+                </div>
+                <h3 className={s.h3}>{p.title}</h3>
+                <p className={s.from}>from <strong>{p.from}</strong></p>
+                <p className={s.fits}>{p.fits}</p>
+                <span className={s.more}>View sets <ArrowIcon /></span>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
-      <section className="section container">
-        <h2 className="section-title">Party Time with NYC &amp; NJ Soft Play Rental: A Collection of Our Favorite Celebrations</h2>
-        <div className="gallery">
-          {FAVORITES.map((src) => (
-            <Image key={src} src={src} alt="Soft play party setup by NYC & NJ Soft Play Rental" width={800} height={600} sizes="(max-width: 760px) 100vw, 33vw" />
-          ))}
+      {/* Reviews */}
+      <section className={`${s.section} ${s.blush}`}>
+        <div className="container">
+          <div className={s.sectionHead}>
+            <div>
+              <p className="eyebrow">Reviews</p>
+              <h2 className={s.h2}>{RATING.score} stars from {RATING.count} Google reviews</h2>
+            </div>
+            <a href={RATING.href} className="quiet" target="_blank" rel="noopener">Read them on Google <ArrowIcon /></a>
+          </div>
+          {REVIEWS.length > 0 ? (
+            <div className={s.reviewGrid}>
+              {REVIEWS.map((r) => (
+                <figure key={r.name} className={s.review}>
+                  <Stars className={s.stars} />
+                  <blockquote>{r.quote}</blockquote>
+                  <figcaption>{r.name} · Google review</figcaption>
+                </figure>
+              ))}
+            </div>
+          ) : SHOW_PLACEHOLDERS ? (
+            <div className={s.reviewGrid}>
+              {Array.from({ length: REVIEW_SLOTS }, (_, i) => (
+                <figure key={i} className={`${s.review} ${s.placeholder}`}>
+                  <span className={s.tag}>Placeholder</span>
+                  <Stars className={s.stars} />
+                  <blockquote>A real Google review goes here, 2 to 3 sentences.</blockquote>
+                  <figcaption>First name, last initial · Google review</figcaption>
+                </figure>
+              ))}
+            </div>
+          ) : null}
         </div>
-        <p style={{ textAlign: "center", marginTop: 20 }}>
-          <Link href="/soft-play" className="btn">SOFT PLAY PACKAGES (CLICK HERE)</Link>
-        </p>
       </section>
 
-      <section className="section container" style={{ textAlign: "center" }}>
-        <h2 className="section-title">Instagram</h2>
-        <div className="ig-grid">
-          {INSTAGRAM.map((src) => (
-            <a key={src} href={SITE.instagram} target="_blank" rel="noopener" aria-label="View on Instagram">
-              <Image src={src} alt="Soft play setup from our Instagram" width={400} height={400} sizes="(max-width: 760px) 33vw, 300px" />
-            </a>
-          ))}
+      {/* How it works */}
+      <section className={s.section}>
+        <div className="container">
+          <p className="eyebrow">How it works</p>
+          <h2 className={s.h2}>Three steps, no heavy lifting</h2>
+          <ol className={s.steps}>
+            {STEPS.map((st, i) => (
+              <li key={st.title}>
+                <span className={s.stepNum}>{i + 1}</span>
+                <h3 className={s.h3}>{st.title}</h3>
+                <p>{st.text}</p>
+              </li>
+            ))}
+          </ol>
         </div>
-        <a href={SITE.instagram} className="btn" target="_blank" rel="noopener">Follow me on Instagram</a>
+      </section>
+
+      {/* Why us */}
+      <section className={`${s.section} ${s.mist}`}>
+        <div className={`container ${s.whyGrid}`}>
+          <div className={s.whyImg}>
+            <Image src="/images/sp-deluxe-pink.jpg" alt="Pink deluxe soft play set in a hotel ballroom" fill sizes="(max-width: 900px) 100vw, 50vw" />
+          </div>
+          <div>
+            <p className="eyebrow">Why parents book us</p>
+            <h2 className={s.h2}>Clean, safe and set up for you</h2>
+            <ul className={s.checks}>
+              {WHY.map((w) => (
+                <li key={w.title}>
+                  <span className={s.checkIcon}><CheckIcon size={18} /></span>
+                  <div>
+                    <strong>{w.title}</strong>
+                    <p>{w.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <Link href="/book-now" className="btn">Check availability</Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Gallery */}
+      <section className={s.section}>
+        <div className="container">
+          <div className={s.sectionHead}>
+            <div>
+              <p className="eyebrow">Gallery</p>
+              <h2 className={s.h2}>Recent parties</h2>
+            </div>
+            <a href={SITE.instagram} className="quiet" target="_blank" rel="noopener">More on Instagram {SITE.instagramHandle} <ArrowIcon /></a>
+          </div>
+          <div className={s.gallery}>
+            {GALLERY.slice(0, 7).map((g, i) => (
+              <a
+                key={g.src}
+                href={SITE.instagram}
+                target="_blank"
+                rel="noopener"
+                className={`${s.galleryItem} ${i === 0 ? s.galleryBig : ""}`}
+              >
+                <Image src={g.src} alt={g.alt} fill sizes={i === 0 ? "(max-width: 760px) 100vw, 50vw" : "(max-width: 760px) 50vw, 25vw"} />
+                <span className={s.galleryOverlay}>
+                  <InstagramIcon size={i === 0 ? 40 : 30} />
+                  <span>View on Instagram</span>
+                </span>
+                <span className={s.galleryBadge} aria-hidden="true"><InstagramIcon size={16} /></span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ + areas */}
+      <section className={`${s.section} ${s.tightTop}`}>
+        <div className={`container ${s.faqGrid}`}>
+          <div>
+            <p className="eyebrow">Questions</p>
+            <h2 className={s.h2}>What parents ask first</h2>
+            <div className={`faq ${s.faq}`}>
+              {FAQ.map((f) => (
+                <details key={f.q}>
+                  <summary>{f.q}</summary>
+                  <p>{f.a}</p>
+                </details>
+              ))}
+            </div>
+            <Link href="/faq" className="quiet">All questions <ArrowIcon /></Link>
+          </div>
+          <aside className={s.areas}>
+            <h3 className={s.h3}><PinIcon /> Areas we serve</h3>
+            <p className={s.areaLabel}>New York</p>
+            <p>{AREA_LIST.nyc.join(" · ")}</p>
+            <p className={s.areaLabel}>New Jersey counties</p>
+            <p>{AREA_LIST.nj.join(" · ")}</p>
+          </aside>
+        </div>
+      </section>
+
+      {/* Closing */}
+      <section className={`${s.section} ${s.tightTop}`}>
+        <div className="container">
+          <div className={s.cta}>
+            <h2 className={s.h2}>Planning a party? Check your date.</h2>
+            <p>Tell us the date, the address and how many kids. We&apos;ll confirm the set and the delivery fee.</p>
+            <div className={s.actions}>
+              <Link href="/book-now" className="btn btn-light">Check availability</Link>
+              <a href={SITE.phoneHref} className="btn btn-ghost"><PhoneIcon size={18} /> {SITE.phoneDisplay}</a>
+            </div>
+          </div>
+        </div>
       </section>
     </>
   );

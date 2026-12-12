@@ -77,7 +77,7 @@ export default function BounceHouse() {
 
       <div className="pkg-list">
         {BOUNCE_HOUSES.map((b) => (
-          <PackageCard key={b.name} {...b} intro={null} cta="BOOK NOW" />
+          <PackageCard key={b.name} {...b} intro={null} cta="Book now" />
         ))}
       </div>
 
@@ -114,7 +114,7 @@ export default function BounceHouse() {
         ))}
 
         <p style={{ textAlign: "center", marginTop: 30 }}>
-          <Link href="/book-now" className="btn">CHECK AVAILABILITY</Link>
+          <Link href="/book-now" className="btn">Check availability</Link>
         </p>
       </section>
     </div>

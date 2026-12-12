@@ -10,7 +10,7 @@ export function PackageCard({
   intro = "Includes:",
   lines,
   note,
-  cta = "CHECK AVAILABILITY",
+  cta = "Check availability",
 }: {
   name: string;
   image?: string;

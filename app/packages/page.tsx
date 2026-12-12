@@ -4,9 +4,9 @@ import Link from "next/link";
 import { PageTitle } from "@/components/Cards";
 
 export const metadata: Metadata = {
-  title: "PACKAGES",
+  title: "Soft Play, Ball Pit & Bounce House Packages NYC & NJ",
   description:
-    "Rent luxury soft play packages, bounce houses, and ball pits for your next event in NYC & NJ. Book now for a fun-filled experience!",
+    "Compare kids' party rentals in NYC & NJ: soft play from $449, ball pits from $349, bounce houses from $250. We deliver, set up and pack up.",
   alternates: { canonical: "/packages" },
 };
 
@@ -21,7 +21,7 @@ const ITEMS = [
   },
   {
     title: "Bounce House",
-    price: "Starts at $199",
+    price: "Starts at $250",
     text: "Modern beautiful bounce houses to match the aesthetic of any event!",
     href: "/bounce-house",
     image: "/images/bh-white-large.jpg",
@@ -29,7 +29,7 @@ const ITEMS = [
   },
   {
     title: "Ball Pits",
-    price: "Starts at $299",
+    price: "Starts at $349",
     text: "Luxury ball pits can be rented on their own or added to any bounce house rental.",
     href: "/ball-pits",
     image: "/images/pkg-ball-pits.jpg",
@@ -40,7 +40,7 @@ const ITEMS = [
 export default function Packages() {
   return (
     <div className="container">
-      <PageTitle>About NYC &amp; NJ Soft Play Rental</PageTitle>
+      <PageTitle>Soft Play, Ball Pit &amp; Bounce House Packages</PageTitle>
       <div className="grid">
         {ITEMS.map((i) => (
           <Link href={i.href} className="card" key={i.href} style={{ textDecoration: "none", color: "inherit" }}>
@@ -48,7 +48,7 @@ export default function Packages() {
               <Image src={i.image} alt={i.alt} fill sizes="(max-width: 760px) 100vw, 33vw" />
             </div>
             <div className="card-body">
-              <h4>{i.title}</h4>
+              <h2>{i.title}</h2>
               <p className="price">{i.price}</p>
               <p>{i.text}</p>
               <span className="btn">{i.title}</span>

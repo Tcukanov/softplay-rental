@@ -3,7 +3,7 @@ import Image from "next/image";
 import { PageTitle } from "@/components/Cards";
 
 export const metadata: Metadata = {
-  title: "NYC & NJ Soft Play Rental - Gallery of Fun Rentals",
+  title: "Soft Play & Ball Pit Party Photos – NYC & NJ Gallery",
   description:
     "Explore our soft play rental gallery to see fun party options like ball pit and bounce house rentals for your next event!",
   alternates: { canonical: "/gallery" },

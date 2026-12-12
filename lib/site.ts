@@ -2,14 +2,13 @@ export const SITE = {
   url: "https://softplay-rental.com",
   name: "NYC & NJ Soft Play Rental",
   legalName: "NYC KIDS PARTY ENTERTAINMENT INC",
-  phoneDisplay: "(929) 290 – 9469",
+  phoneDisplay: "(929) 290-9469",
   phoneHref: "tel:+19292909469",
   email: "info@softplay-rental.com",
   instagram: "https://www.instagram.com/softplayrentalnyc",
   instagramHandle: "@softplayrentalnyc",
   facebook: "https://www.facebook.com/kidspartyentertainment.nyc",
-  promo:
-    "December Promotion-Get a Free decal customization with Medium or large-Sized Package",
+  promo: "December: free custom decal with medium and large sets",
   ga4: "G-LBFEJFGTBK",
   googleAds: "AW-16485477463",
   /** Second Google Ads tag, loaded on the GoDaddy home page via an embed */
@@ -18,12 +17,10 @@ export const SITE = {
 };
 
 export const NAV = [
-  { href: "/", label: "Home" },
-  { href: "/packages", label: "PACKAGES" },
-  { href: "/faq", label: "FAQ" },
+  { href: "/packages", label: "Packages" },
   { href: "/gallery", label: "Gallery" },
-  { href: "/contact-us", label: "Contact US" },
-  { href: "/book-now", label: "BOOK NOW" },
+  { href: "/faq", label: "FAQ" },
+  { href: "/contact-us", label: "Contact" },
 ];
 
 export const AREAS = {

@@ -15,7 +15,7 @@ export default function BallPits() {
       <PageTitle>Ball Pit Rental Packages in NYC &amp; NJ</PageTitle>
       <div className="pkg-list">
         {BALL_PITS.map((p) => (
-          <PackageCard key={p.name} {...p} intro={p.intro ?? null} cta="BOOK NOW" />
+          <PackageCard key={p.name} {...p} intro={p.intro ?? null} cta="Book now" />
         ))}
       </div>
     </div>

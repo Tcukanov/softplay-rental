@@ -1,0 +1,143 @@
+/* Home page. Tokens and buttons live in globals.css (see DESIGN.md). */
+.h1, .h2, .h3 { margin: 0; }
+.h1 { font-size: clamp(32px, 5vw, 56px); line-height: 1.08; }
+.h2 { font-size: clamp(28px, 3.6vw, 40px); line-height: 1.12; }
+.h3 { font-size: clamp(20px, 2vw, 22px); line-height: 1.25; }
+.lead { font-size: clamp(18px, 1.6vw, 20px); color: var(--muted); margin: 20px 0 28px; max-width: 34em; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* Hero */
+.hero { padding: 56px 0 88px; }
+.heroGrid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
+.rating {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 16px;
+  color: var(--muted); text-decoration: none; font-size: 15px;
+}
+.rating strong { color: var(--ink); }
+.rating:hover span { text-decoration: underline; text-underline-offset: 3px; }
+.stars { color: var(--star); }
+.heroMedia { position: relative; }
+.heroMedia::before {
+  content: ""; position: absolute; inset: 28px -28px -28px 28px; border-radius: var(--r-lg); background: var(--blush);
+}
+.heroImg { position: relative; aspect-ratio: 4 / 4.4; border-radius: var(--r-lg); overflow: hidden; }
+.heroImg img { object-fit: cover; }
+.heroNote {
+  position: absolute; left: -28px; bottom: 32px; background: #fff; border-radius: var(--r-md);
+  box-shadow: var(--shadow); padding: 14px 20px; display: flex; flex-direction: column; font-size: 14px; color: var(--muted);
+}
+.heroNote strong { color: var(--ink); font-size: 16px; }
+
+/* Sections */
+.section { padding: 96px 0; }
+.tightTop { padding-top: 0; }
+.blush { background: var(--blush); }
+.mist { background: var(--mist); }
+.sectionHead { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 40px; }
+
+/* Prices */
+.priceGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.priceCard { text-decoration: none; color: inherit; display: flex; flex-direction: column; }
+.priceImg { position: relative; aspect-ratio: 4 / 3; border-radius: var(--r-md); overflow: hidden; margin-bottom: 20px; }
+.priceImg img { object-fit: cover; transition: transform .4s ease; }
+.priceCard:hover .priceImg img { transform: scale(1.04); }
+.from { margin: 6px 0 4px; color: var(--muted); }
+.from strong { color: var(--navy); font-size: 22px; }
+.fits { margin: 0 0 14px; color: var(--muted); }
+.more { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--navy); margin-top: auto; }
+
+/* Reviews */
+.reviewGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.review { position: relative; margin: 0; background: #fff; border-radius: var(--r-md); padding: 28px; display: flex; flex-direction: column; gap: 14px; }
+.review blockquote { margin: 0; font-size: 17px; }
+.review figcaption { color: var(--muted); font-size: 14px; margin-top: auto; }
+.placeholder { border: 2px dashed var(--pink); background: rgba(255, 255, 255, .6); }
+.placeholder blockquote { color: var(--muted); font-style: italic; }
+.tag {
+  position: absolute; top: -12px; left: 20px; background: var(--rose); color: #fff; font-size: 12px;
+  font-weight: 700; padding: 3px 10px; border-radius: 999px; letter-spacing: .04em;
+}
+
+/* Steps */
+.steps { list-style: none; padding: 0; margin: 40px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+.steps p { color: var(--muted); margin: 8px 0 0; }
+.stepNum {
+  display: grid; place-items: center; width: 52px; height: 52px; border-radius: 999px; margin-bottom: 20px;
+  background: var(--pink); color: var(--navy-deep); font-family: var(--heading); font-weight: 600; font-size: 24px;
+}
+
+/* Why */
+.whyGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+.whyImg { position: relative; aspect-ratio: 1; border-radius: var(--r-lg); overflow: hidden; }
+.whyImg img { object-fit: cover; }
+.checks { list-style: none; padding: 0; margin: 28px 0 32px; display: grid; gap: 20px; }
+.checks li { display: flex; gap: 16px; }
+.checks p { margin: 2px 0 0; color: var(--muted); }
+.checkIcon { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 999px; background: #fff; color: var(--navy); }
+
+/* Gallery */
+.gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.galleryItem { position: relative; display: block; aspect-ratio: 1; border-radius: var(--r-md); overflow: hidden; color: #fff; }
+.galleryItem img { object-fit: cover; transition: transform .5s ease; }
+.galleryBig { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
+/* Hover / keyboard focus: tint + Instagram icon, so it's clear the photo opens Instagram */
+.galleryOverlay {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  background: rgba(15, 53, 102, .55); color: #fff; font-weight: 700; font-size: 15px;
+  opacity: 0; transition: opacity .2s ease;
+}
+.galleryItem:hover .galleryOverlay, .galleryItem:focus-visible .galleryOverlay { opacity: 1; }
+.galleryItem:hover img, .galleryItem:focus-visible img { transform: scale(1.04); }
+/* Touch screens have no hover: show a small Instagram badge in the corner instead */
+.galleryBadge {
+  position: absolute; right: 10px; bottom: 10px; display: none; place-items: center;
+  width: 30px; height: 30px; border-radius: 999px; background: rgba(15, 53, 102, .6); color: #fff;
+}
+@media (hover: none) {
+  .galleryOverlay { display: none; }
+  .galleryBadge { display: grid; }
+}
+
+/* FAQ + areas */
+.faqGrid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 64px; align-items: start; }
+.faq { margin: 28px 0 24px; }
+.faq p { max-width: 60ch; }
+.areas { background: var(--blush); border-radius: var(--r-lg); padding: 32px; }
+.areas .h3 { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+.areas p { margin: 0 0 16px; color: var(--muted); }
+.areas .areaLabel { font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+
+/* Closing */
+.cta {
+  background: var(--navy); border-radius: var(--r-lg); padding: clamp(40px, 6vw, 72px);
+  color: #fff; display: grid; gap: 16px; justify-items: start;
+}
+.cta .h2 { color: #fff; max-width: 16em; }
+.cta p { margin: 0 0 12px; color: rgba(255, 255, 255, .85); max-width: 40em; font-size: 18px; }
+
+@media (max-width: 900px) {
+  .heroGrid, .whyGrid, .faqGrid { grid-template-columns: 1fr; gap: 40px; }
+  .heroMedia::before { inset: 16px -12px -16px 16px; }
+  .heroNote { left: 12px; bottom: 16px; }
+  .heroImg { aspect-ratio: 4 / 3; }
+}
+@media (max-width: 760px) {
+  .hero { padding: 28px 0 56px; }
+  .section { padding: 64px 0; }
+  .tightTop { padding-top: 0; }
+  .sectionHead { flex-direction: column; align-items: flex-start; gap: 8px; margin-bottom: 28px; }
+  .reviewGrid, .steps { grid-template-columns: 1fr; gap: 32px; }
+  .actions :global(.btn) { flex: 1 1 100%; }
+  .gallery { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  /* compact price cards: photo left, details right */
+  .priceGrid { grid-template-columns: 1fr; gap: 16px; }
+  .priceCard {
+    display: grid; grid-template-columns: 120px 1fr; column-gap: 16px; align-items: center;
+    background: #fff; border: 1px solid var(--line); border-radius: var(--r-md); padding: 10px;
+  }
+  .priceImg { grid-row: span 4; margin: 0; aspect-ratio: 1; border-radius: var(--r-sm); }
+  .priceCard .h3 { font-size: 20px; }
+  .from { margin: 2px 0; }
+  .fits { font-size: 14px; margin: 0 0 4px; }
+  .more { font-size: 15px; }
+}

@@ -18,7 +18,7 @@ export default function ThankYou() {
       <div style={{ position: "relative", aspectRatio: "16 / 7", marginTop: 20 }}>
         <Image src="/images/hero.jpg" alt="A pink-themed indoor play area with a ball pit and slide near large windows." fill style={{ objectFit: "cover", borderRadius: 8 }} sizes="100vw" />
       </div>
-      <PageTitle>THANK YOU</PageTitle>
+      <PageTitle>Thank you</PageTitle>
       <p>We&apos;ve received your message.</p>
       <p>Someone from our team will contact you soon as possible.</p>
     </div>
