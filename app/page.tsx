@@ -29,15 +29,15 @@ export default function Home() {
             <h1 className={s.h1}>{HERO.title}</h1>
             <p className={s.lead}>{HERO.lead}</p>
             <div className={s.actions}>
-              <Link href="/book-now" className="btn">Check availability</Link>
+              <Link href="/soft-play" className="btn">Check sets</Link>
               <a href={SITE.phoneHref} className="btn btn-secondary">
                 <PhoneIcon size={18} /> Call {SITE.phoneDisplay}
               </a>
             </div>
-            <a href={RATING.href} className={s.rating} target="_blank" rel="noopener">
+            <p className={s.rating}>
               <Stars className={s.stars} />
-              <span><strong>{RATING.score}</strong> on Google · {RATING.count} reviews</span>
-            </a>
+              <span><strong>{RATING.score}</strong> on Google reviews</span>
+            </p>
           </div>
           <div className={s.heroMedia}>
             <div className={s.heroImg}>

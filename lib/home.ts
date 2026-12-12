@@ -6,7 +6,6 @@ import { AREAS } from "@/lib/site";
 export const RATING = {
   score: "5.0",
   count: 44,
-  href: "https://www.google.com/maps?cid=5343300494145838014",
 };
 
 

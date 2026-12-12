@@ -14,7 +14,6 @@
   color: var(--muted); text-decoration: none; font-size: 15px;
 }
 .rating strong { color: var(--ink); }
-.rating:hover span { text-decoration: underline; text-underline-offset: 3px; }
 .stars { color: var(--star); }
 .heroMedia { position: relative; }
 .heroMedia::before {
