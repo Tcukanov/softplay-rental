@@ -47,7 +47,24 @@ export const PRICES = [
  * initial. Never invent quotes. While empty, the home page shows marked
  * placeholders in development and hides the cards in production.
  */
-export const REVIEWS: { quote: string; name: string }[] = [];
+// Excerpts from the Google Business Profile (RATING.href), chosen with the owner, Dec 2026.
+export const REVIEWS: { quote: string; name: string }[] = [
+  {
+    quote:
+      "We rented the small soft play set for my daughter’s first birthday party. It was the highlight of the party for the kids. Perfect size, clean, and safe.",
+    name: "Kaitlyn M.",
+  },
+  {
+    quote:
+      "Everything was clean and beautiful. It was a snow storm and the roads were covered and they still showed up on time and did an amazing job.",
+    name: "Nia H.",
+  },
+  {
+    quote:
+      "Called them last minute and they did not disappoint. I was even able to customize the decor. Surpassed my expectations! Highly recommend!",
+    name: "Crystal B.",
+  },
+];
 export const REVIEW_SLOTS = 3;
 
 export const STEPS = [
