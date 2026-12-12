@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { bookHref, type Service } from "@/lib/booking";
 
 export function PackageCard({
   name,
@@ -11,6 +12,7 @@ export function PackageCard({
   lines,
   note,
   cta = "Check availability",
+  service,
 }: {
   name: string;
   image?: string;
@@ -21,6 +23,7 @@ export function PackageCard({
   lines: string[];
   note?: string;
   cta?: string;
+  service?: Service;
 }) {
   return (
     <article className="card">
@@ -43,7 +46,7 @@ export function PackageCard({
           ))}
         </ul>
         {note && <p className="note">{note}</p>}
-        <Link href="/book-now" className="btn">{cta}</Link>
+        <Link href={bookHref(service, name)} className="btn">{cta}</Link>
       </div>
     </article>
   );

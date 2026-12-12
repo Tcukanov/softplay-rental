@@ -6,11 +6,13 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { NAV, SITE } from "@/lib/site";
 import { MenuIcon, PhoneIcon } from "@/components/icons";
+import { bookHref, serviceForPath } from "@/lib/booking";
 
 export default function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const current = (href: string) => (pathname === href ? "page" : undefined);
+  const book = bookHref(serviceForPath(pathname));
 
   return (
     <>
@@ -29,7 +31,7 @@ export default function Header() {
             <a href={SITE.phoneHref} className="header-phone">
               <PhoneIcon size={18} /> {SITE.phoneDisplay}
             </a>
-            <Link href="/book-now" className="btn">Check availability</Link>
+            <Link href={book} className="btn">Check availability</Link>
           </div>
           <a href={SITE.phoneHref} className="icon-btn" aria-label={`Call ${SITE.phoneDisplay}`}>
             <PhoneIcon />
@@ -52,7 +54,7 @@ export default function Header() {
                     {n.label}
                   </Link>
                 ))}
-                <Link href="/book-now" aria-current={current("/book-now")} onClick={() => setOpen(false)}>Book now</Link>
+                <Link href={book} aria-current={current("/book-now")} onClick={() => setOpen(false)}>Book now</Link>
               </nav>
             )}
           </div>

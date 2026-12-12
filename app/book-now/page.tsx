@@ -17,7 +17,7 @@ export default function BookNow() {
       <p className="lead">
         Start your booking by calling <a href={SITE.phoneHref}>{SITE.phoneDisplay}</a> or sending the form below.
       </p>
-      <HoneyBookForm placement={1} />
+      <HoneyBookForm placement={1} prefill />
     </div>
   );
 }

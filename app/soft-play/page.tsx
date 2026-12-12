@@ -15,7 +15,7 @@ export default function SoftPlay() {
       <PageTitle>Soft Play Rental Packages in NYC &amp; NJ</PageTitle>
       <div className="pkg-list">
         {SOFT_PLAY.map((p) => (
-          <PackageCard key={p.name} {...p} note={SOFT_PLAY_NOTE} />
+          <PackageCard key={p.name} {...p} note={SOFT_PLAY_NOTE} service="soft-play" />
         ))}
       </div>
     </div>

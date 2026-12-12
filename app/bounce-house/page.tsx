@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { bookHref } from "@/lib/booking";
 import { PackageCard } from "@/components/Cards";
 import { BOUNCE_HOUSES } from "@/lib/packages";
 import { AREAS } from "@/lib/site";
@@ -77,7 +78,7 @@ export default function BounceHouse() {
 
       <div className="pkg-list">
         {BOUNCE_HOUSES.map((b) => (
-          <PackageCard key={b.name} {...b} intro={null} cta="Book now" />
+          <PackageCard key={b.name} {...b} intro={null} cta="Book now" service="bounce-house" />
         ))}
       </div>
 
@@ -114,7 +115,7 @@ export default function BounceHouse() {
         ))}
 
         <p style={{ textAlign: "center", marginTop: 30 }}>
-          <Link href="/book-now" className="btn">Check availability</Link>
+          <Link href={bookHref("bounce-house")} className="btn">Check availability</Link>
         </p>
       </section>
     </div>
