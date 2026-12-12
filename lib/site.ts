@@ -8,7 +8,7 @@ export const SITE = {
   instagram: "https://www.instagram.com/softplayrentalnyc",
   instagramHandle: "@softplayrentalnyc",
   facebook: "https://www.facebook.com/kidspartyentertainment.nyc",
-  promo: "December: free custom decal with medium and large sets",
+  promo: "December promotion: free custom decal with medium and large sets",
   ga4: "G-LBFEJFGTBK",
   googleAds: "AW-16485477463",
   /** Second Google Ads tag, loaded on the GoDaddy home page via an embed */
