@@ -85,7 +85,6 @@ export default function Home() {
               <p className="eyebrow">Reviews</p>
               <h2 className={s.h2}>{RATING.score} stars from {RATING.count} Google reviews</h2>
             </div>
-            <a href={RATING.href} className="quiet" target="_blank" rel="noopener">Read them on Google <ArrowIcon /></a>
           </div>
           {REVIEWS.length > 0 ? (
             <div className={s.reviewGrid}>
