@@ -59,10 +59,10 @@ export default function RentBallPitBalls() {
         <div className="contact-grid">
           <div>
             <h3>Call us or send the form</h3>
-            <p>We love our customers, so feel free to visit during normal business hours.</p>
+            <p>We&apos;re open 24 hours, 7 days a week. Call or send the form any time.</p>
             <p><strong>{SITE.name}</strong><br /><a href={SITE.phoneHref}>{SITE.phoneDisplay}</a></p>
             <h3>Hours</h3>
-            <Hours hours={[...Array(5).fill("09:00 am – 05:00 pm"), "Closed", "Closed"]} />
+            <Hours hours={Array(7).fill("Open 24 hours")} />
           </div>
           <HoneyBookForm placement={2} />
         </div>

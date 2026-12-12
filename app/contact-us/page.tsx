@@ -26,7 +26,7 @@ export default function ContactUs() {
             <a href={SITE.phoneHref}>{SITE.phoneDisplay}</a>
           </p>
           <h2 className="info-title">Hours</h2>
-          <Hours hours={Array(7).fill("09:00 am – 06:00 pm")} />
+          <Hours hours={Array(7).fill("Open 24 hours")} />
         </div>
         <div>
           <h2 className="section-title">Connect With Us</h2>
