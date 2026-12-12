@@ -1,4 +1,5 @@
 import { BALL_PITS, BOUNCE_HOUSES, SOFT_PLAY } from "@/lib/packages";
+import { PLAN_LABELS } from "@/lib/space";
 
 /**
  * "Check availability" links carry the service (and the package, when the
@@ -14,7 +15,7 @@ export const SERVICE_OPTION: Record<Service, string> = {
   "bounce-house": "Bounce House",
 };
 
-const PACKAGE_NAMES = new Set([...SOFT_PLAY, ...BALL_PITS, ...BOUNCE_HOUSES].map((p) => p.name));
+const PACKAGE_NAMES = new Set([...[...SOFT_PLAY, ...BALL_PITS, ...BOUNCE_HOUSES].map((p) => p.name), ...PLAN_LABELS]);
 
 export function serviceForPath(path: string | null): Service | undefined {
   if (!path) return undefined;

@@ -36,6 +36,7 @@
 
 /* Prices */
 .priceGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.fitLink { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 10px; margin: 28px 0 0; color: var(--muted); }
 .priceCard { text-decoration: none; color: inherit; display: flex; flex-direction: column; }
 .priceImg { position: relative; aspect-ratio: 4 / 3; border-radius: var(--r-md); overflow: hidden; margin-bottom: 20px; }
 .priceImg img { object-fit: cover; transition: transform .4s ease; }

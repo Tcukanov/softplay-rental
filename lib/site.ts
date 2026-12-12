@@ -41,6 +41,9 @@ export const FOOTER_LINKS = [
   { href: "/white-bounce-house-rental", label: "White Bounce House Rental" },
 ];
 
+/** Pages added after the move from GoDaddy. */
+export const NEW_ROUTES = ["/space-calculator"];
+
 /** Every public URL of the old GoDaddy site — keep these exactly. */
 export const ROUTES = [
   "/",

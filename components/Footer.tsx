@@ -12,6 +12,7 @@ const RENTALS = [
 
 const MORE = [
   { href: "/packages", label: "All packages" },
+  { href: "/space-calculator", label: "Space calculator" },
   { href: "/faq", label: "FAQ" },
   { href: "/gallery", label: "Gallery" },
   { href: "/waiver", label: "Waiver" },

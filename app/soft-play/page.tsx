@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { PackageCard, PageTitle } from "@/components/Cards";
 import { SOFT_PLAY, SOFT_PLAY_NOTE } from "@/lib/packages";
 
@@ -13,6 +14,9 @@ export default function SoftPlay() {
   return (
     <div className="container">
       <PageTitle>Soft Play Rental Packages in NYC &amp; NJ</PageTitle>
+      <p className="lead">
+        Not sure which size fits your room? Try our <Link href="/space-calculator">soft play space calculator</Link>.
+      </p>
       <div className="pkg-list">
         {SOFT_PLAY.map((p) => (
           <PackageCard key={p.name} {...p} note={SOFT_PLAY_NOTE} service="soft-play" />

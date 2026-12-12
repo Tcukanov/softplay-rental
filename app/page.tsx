@@ -74,6 +74,9 @@ export default function Home() {
               </Link>
             ))}
           </div>
+          <p className={s.fitLink}>
+            Not sure what fits your room? <Link href="/space-calculator" className="quiet">Try the space calculator <ArrowIcon /></Link>
+          </p>
         </div>
       </section>
 

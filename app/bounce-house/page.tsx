@@ -98,6 +98,7 @@ export default function BounceHouse() {
             </tbody>
           </table>
         </div>
+        <p>Will it fit? Check your room with our <Link href="/space-calculator">space calculator</Link>.</p>
 
         <h2>Our bounce houses at real parties</h2>
         <div className="ig-grid">
