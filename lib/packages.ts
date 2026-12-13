@@ -92,7 +92,7 @@ export const SOFT_PLAY: (Pkg & { subtitle: string })[] = [
     name: "Soft Play Medium Black/White Set",
     price: "$599.99",
     subtitle: MEDIUM,
-    image: "/images/sp-medium-black-white.jpg",
+    image: "/images/sp-medium-black-white-2.jpg",
     lines: ["12x12 or 14x11", "White ball pit (5x5)", "1500 White Anti-bacterial balls", "Off White foam mats", "White fence", "Climb, tunnel. or slide balance", "2 hoppers", "Car", "Slide", "Soft foam blocks", "Wooden white slide", "Up to 4 hours of fun", "Bounce House not included"],
   },
   {
