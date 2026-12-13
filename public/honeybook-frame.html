@@ -156,7 +156,10 @@ function hookAnswers(note, service) {
   }
 }
 
-function report() { parent.postMessage({ hbHeight: document.documentElement.scrollHeight }, "*"); }
+// The form's own height. Not documentElement.scrollHeight: that is never less
+// than the frame's height, so with the room the page adds the frame grew
+// 20px every second.
+function report() { parent.postMessage({ hbHeight: document.body.scrollHeight }, "*"); }
 new ResizeObserver(report).observe(document.body);
 setInterval(report, 1000);
 </script>
