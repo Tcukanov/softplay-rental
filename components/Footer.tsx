@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { AREAS, PARTNERS, SITE } from "@/lib/site";
+import BookLink from "@/components/BookLink";
 
 const RENTALS = [
   { href: "/soft-play", label: "Soft play" },
@@ -17,7 +18,6 @@ const MORE = [
   { href: "/gallery", label: "Gallery" },
   { href: "/waiver", label: "Waiver" },
   { href: "/contact-us", label: "Contact" },
-  { href: "/book-now", label: "Book now" },
 ];
 
 export default function Footer() {
@@ -52,6 +52,7 @@ export default function Footer() {
               {MORE.map((l) => (
                 <li key={l.href}><Link href={l.href}>{l.label}</Link></li>
               ))}
+              <li><BookLink>Book now</BookLink></li>
             </ul>
           </div>
         </div>
