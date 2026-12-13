@@ -13,14 +13,17 @@
   Answers from the page: HoneyBook can't prefill a question (every answer
   starts blank), but it sends everything in the form's collector_data along
   with the answers, and a collector_data key with the same name as a question
-  becomes that question's answer. So this page hides two questions from the
+  becomes that question's answer. So this page hides questions from the
   visitor and answers them itself:
-  - a short-answer question whose title contains "Package" (e.g. "Package
-    (website)", not required): the package clicked (?pkg=) or the service
-    page they came from (?svc=). Always hidden.
+  - one short-answer or paragraph question for what they picked: the package
+    clicked (?pkg=) or the service page they came from (?svc=). A question
+    titled with "Package" (e.g. "Package (website)") is always hidden; failing
+    that, one titled with "Details" (e.g. "Event Details") is hidden only when
+    there is something to put in it, so visitors who open Book Now directly
+    can still write in it.
   - the dropdown that has ?svc= as an option ("What service you looking
-    for?"): that option. Only hidden when ?svc= is set; otherwise the visitor
-    picks as usual.
+    for?"), if the form has one: that option. Only hidden when ?svc= is set;
+    otherwise the visitor picks as usual.
   Relies on placement-controller internals (_HB_.postContactFormData,
   _HB_.iframeElements); every step is guarded so the form still loads if
   HoneyBook changes them.
@@ -34,7 +37,12 @@
 
   var pkg = (q.get("pkg") || "").slice(0, 200);
   var svc = (q.get("svc") || "").slice(0, 60);
-  hookAnswers(pkg || (svc ? svc + " (no package picked)" : ""), svc);
+  // e.g. "Soft Play Pink Medium Set", "Bounce House – Bubble House",
+  // "Soft Play (no package picked)".
+  var note = !pkg ? (svc ? svc + " (no package picked)" : "")
+    : !svc || pkg.toLowerCase().indexOf(svc.toLowerCase()) >= 0 ? pkg
+    : svc + " – " + pkg;
+  hookAnswers(note, svc);
 
   var box = document.createElement("div");
   box.className = "hb-p-" + pid + "-" + placement;
@@ -62,35 +70,45 @@ function hookAnswers(note, service) {
     function answersFor(cf) {
       if (cf._id in cache) return cache[cf._id];
       var out = {};
-      var tookPackage = false;
       var tookService = false;
+      var forms = [];
       cf.file_dynamic_content.file_sections.forEach(function (s) {
         s.file_blocks.forEach(function (b) {
           var c = b.block_component;
-          if (!c || c.type !== "form" || !c.questions) return;
-          c.questions = c.questions.filter(function (qn) {
-            if (qn.connected_property || !qn.data_key) return true;
-            // Hidden "Package (website)" question: always hidden, filled when known.
-            if (!tookPackage && qn.question_type === "open_question" && /package/i.test(plain(qn.text))) {
-              tookPackage = true;
-              if (note) out[qn.data_key] = note;
+          if (c && c.type === "form" && c.questions) forms.push(c);
+        });
+      });
+
+      // The question that gets the package: "Package…" first, else "…Details…".
+      var all = [].concat.apply([], forms.map(function (c) { return c.questions; }));
+      var free = all.filter(function (qn) {
+        return !qn.connected_property && qn.data_key &&
+          (qn.question_type === "open_question" || qn.question_type === "textarea");
+      });
+      var titled = function (re) { return free.filter(function (qn) { return re.test(plain(qn.text)); })[0]; };
+      var pick = titled(/package/i) || (note ? titled(/details/i) : null);
+
+      forms.forEach(function (c) {
+        c.questions = c.questions.filter(function (qn) {
+          if (qn === pick) {
+            if (note) out[qn.data_key] = note;
+            return false;
+          }
+          if (qn.connected_property || !qn.data_key) return true;
+          // "What service you looking for?": hidden and answered when the
+          // visitor came from a service page. HoneyBook saves a dropdown
+          // answer as the option's text.
+          if (!tookService && service && qn.question_type === "dropdown" && qn.optional_answers) {
+            var hit = qn.optional_answers.filter(function (o) {
+              return plain(o.answer_text).toLowerCase() === service.toLowerCase();
+            })[0];
+            if (hit) {
+              tookService = true;
+              out[qn.data_key] = hit.answer_text;
               return false;
             }
-            // "What service you looking for?": hidden and answered when the
-            // visitor came from a service page. HoneyBook saves a dropdown
-            // answer as the option's text.
-            if (!tookService && service && qn.question_type === "dropdown" && qn.optional_answers) {
-              var hit = qn.optional_answers.filter(function (o) {
-                return plain(o.answer_text).toLowerCase() === service.toLowerCase();
-              })[0];
-              if (hit) {
-                tookService = true;
-                out[qn.data_key] = hit.answer_text;
-                return false;
-              }
-            }
-            return true;
-          });
+          }
+          return true;
         });
       });
       return (cache[cf._id] = out);

@@ -13,9 +13,10 @@ const noop = () => () => {};
  * placement 1 = booking form (/book-now), placement 2 = contact form.
  *
  * With `prefill`, the package (or service) from ?service=&package=
- * (lib/booking) goes to the frame as ?pkg= / ?svc=, which answers the
- * service question and the hidden "Package" question for the visitor (see
- * the frame's comment).
+ * (lib/booking) goes to the frame as ?pkg= / ?svc=, which puts it in the
+ * form's "Event Details" (or "Package") question and answers the service
+ * question if the form has one, hiding them from the visitor (see the
+ * frame's comment).
  * They also go as utm_* tags, which HoneyBook keeps but doesn't show.
  */
 export default function HoneyBookForm({ placement, prefill = false }: { placement: 1 | 2; prefill?: boolean }) {
