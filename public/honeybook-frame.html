@@ -10,13 +10,17 @@
 <!--
   Hosts the HoneyBook form for components/HoneyBookForm.tsx.
 
-  Package answer: HoneyBook can't prefill a question, but it sends everything
-  in the form's collector_data along with the answers, and a collector_data
-  key with the same name as a question becomes that question's answer. So if
-  the HoneyBook form has a short-answer question whose title contains
-  "Package" (e.g. "Package (website)", not required), this page hides it from
-  the visitor and fills it with ?pkg= (the package clicked) or ?svc= (the
-  service page they came from). Without that question nothing changes.
+  Answers from the page: HoneyBook can't prefill a question (every answer
+  starts blank), but it sends everything in the form's collector_data along
+  with the answers, and a collector_data key with the same name as a question
+  becomes that question's answer. So this page hides two questions from the
+  visitor and answers them itself:
+  - a short-answer question whose title contains "Package" (e.g. "Package
+    (website)", not required): the package clicked (?pkg=) or the service
+    page they came from (?svc=). Always hidden.
+  - the dropdown that has ?svc= as an option ("What service you looking
+    for?"): that option. Only hidden when ?svc= is set; otherwise the visitor
+    picks as usual.
   Relies on placement-controller internals (_HB_.postContactFormData,
   _HB_.iframeElements); every step is guarded so the form still loads if
   HoneyBook changes them.
@@ -30,7 +34,7 @@
 
   var pkg = (q.get("pkg") || "").slice(0, 200);
   var svc = (q.get("svc") || "").slice(0, 60);
-  hookPackageAnswer(pkg || (svc ? svc + " (no package picked)" : ""));
+  hookAnswers(pkg || (svc ? svc + " (no package picked)" : ""), svc);
 
   var box = document.createElement("div");
   box.className = "hb-p-" + pid + "-" + placement;
@@ -45,38 +49,58 @@
   (function(h,b,s,n,i,p,e,t){h._HB_=h._HB_||{};h._HB_.pid=i;t=b.createElement(s);t.type="text/javascript";t.async=!0;t.src=n;e=b.getElementsByTagName(s)[0];e.parentNode.insertBefore(t,e);})(window,document,"script","https://widget.honeybook.com/assets_users_production/websiteplacements/placement-controller.min.js",pid);
 })();
 
-function hookPackageAnswer(note) {
+function hookAnswers(note, service) {
   try {
     var HB = (window._HB_ = window._HB_ || {});
     var original = null;
-    var keys = {};
+    var cache = {};
+    var plain = function (s) { return String(s || "").replace(/<[^>]+>/g, "").trim(); };
 
-    // Finds the "Package" question, removes it from what the visitor sees and
-    // returns its data_key (custom_N). Remembered per form, since the form can
-    // be posted more than once.
-    function packageKey(cf) {
-      if (cf._id in keys) return keys[cf._id];
-      var key = null;
+    // Removes the questions this page answers from what the visitor sees and
+    // returns their answers by data_key. Remembered per form, since the form
+    // can be posted more than once.
+    function answersFor(cf) {
+      if (cf._id in cache) return cache[cf._id];
+      var out = {};
+      var tookPackage = false;
+      var tookService = false;
       cf.file_dynamic_content.file_sections.forEach(function (s) {
         s.file_blocks.forEach(function (b) {
           var c = b.block_component;
           if (!c || c.type !== "form" || !c.questions) return;
           c.questions = c.questions.filter(function (qn) {
-            var text = String(qn.text || "").replace(/<[^>]+>/g, "");
-            var hit = !key && qn.question_type === "open_question" && !qn.connected_property && /package/i.test(text);
-            if (hit) key = qn.data_key;
-            return !hit;
+            if (qn.connected_property || !qn.data_key) return true;
+            // Hidden "Package (website)" question: always hidden, filled when known.
+            if (!tookPackage && qn.question_type === "open_question" && /package/i.test(plain(qn.text))) {
+              tookPackage = true;
+              if (note) out[qn.data_key] = note;
+              return false;
+            }
+            // "What service you looking for?": hidden and answered when the
+            // visitor came from a service page. HoneyBook saves a dropdown
+            // answer as the option's text.
+            if (!tookService && service && qn.question_type === "dropdown" && qn.optional_answers) {
+              var hit = qn.optional_answers.filter(function (o) {
+                return plain(o.answer_text).toLowerCase() === service.toLowerCase();
+              })[0];
+              if (hit) {
+                tookService = true;
+                out[qn.data_key] = hit.answer_text;
+                return false;
+              }
+            }
+            return true;
           });
         });
       });
-      return (keys[cf._id] = key);
+      return (cache[cf._id] = out);
     }
 
     function post(cf) {
       var args = arguments, self = this, el = null;
       try {
-        var key = packageKey(cf);
-        el = key && note && HB.iframeElements && HB.iframeElements[cf._id];
+        var answers = answersFor(cf);
+        el = Object.keys(answers).length && HB.iframeElements && HB.iframeElements[cf._id];
         var win = el && el.contentWindow;
         if (win) {
           Object.defineProperty(el, "contentWindow", {
@@ -84,7 +108,7 @@ function hookPackageAnswer(note) {
             get: function () {
               return {
                 postMessage: function (msg, origin) {
-                  try { msg.hbEvent.collector_data[key] = note; } catch (e) { console.error(e); }
+                  try { Object.assign(msg.hbEvent.collector_data, answers); } catch (e) { console.error(e); }
                   win.postMessage(msg, origin);
                 },
               };
