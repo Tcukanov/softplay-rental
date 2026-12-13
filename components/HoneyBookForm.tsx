@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { SITE } from "@/lib/site";
-import { formTags, readBooking } from "@/lib/booking";
+import { SERVICE_OPTION, formTags, readBooking } from "@/lib/booking";
 
 const noop = () => () => {};
 
@@ -12,10 +12,10 @@ const noop = () => () => {};
  * including client-side navigation.
  * placement 1 = booking form (/book-now), placement 2 = contact form.
  *
- * HoneyBook starts every answer blank, so the form itself can't be prefilled.
- * Instead, with `prefill`, the service and package from ?service=&package=
- * (lib/booking) are passed to HoneyBook as utm_* tags on the frame's address,
- * which HoneyBook stores with the inquiry. Visitors don't see them.
+ * With `prefill`, the package (or service) from ?service=&package=
+ * (lib/booking) goes to the frame as ?pkg= / ?svc=, which fills the hidden
+ * "Package" question in the HoneyBook inquiry (see the frame's comment).
+ * They also go as utm_* tags, which HoneyBook keeps but doesn't show.
  */
 export default function HoneyBookForm({ placement, prefill = false }: { placement: 1 | 2; prefill?: boolean }) {
   const id = useId();
@@ -38,7 +38,11 @@ export default function HoneyBookForm({ placement, prefill = false }: { placemen
 
   const booking = prefill ? readBooking(search) : {};
   const q = new URLSearchParams({ pid: SITE.honeybookPid, placement: String(placement) });
-  if (prefill) formTags(search, booking).forEach(([k, v]) => q.set(k, v));
+  if (prefill) {
+    if (booking.pkg) q.set("pkg", booking.pkg);
+    if (booking.service) q.set("svc", SERVICE_OPTION[booking.service]);
+    formTags(search, booking).forEach(([k, v]) => q.set(k, v));
+  }
 
   return (
     <iframe
