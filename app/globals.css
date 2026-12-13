@@ -68,7 +68,7 @@ h1, h2, h3, h4 { font-family: var(--heading); font-weight: 600; line-height: 1.1
 
 /* Header */
 .site-header { position: sticky; top: 0; z-index: 40; background: rgba(255, 255, 255, .95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
-.promo { margin: 0; background: var(--blush); color: var(--rose); text-align: center; font-size: 14px; font-weight: 600; padding: 8px 16px; }
+.promo { margin: 0; background: var(--navy); color: #fff; text-align: center; font-size: 14px; font-weight: 600; padding: 8px 16px; }
 .header-row { display: flex; align-items: center; gap: 32px; height: 76px; }
 .logo { display: block; flex: none; }
 .logo img { width: 60px; height: 60px; }
