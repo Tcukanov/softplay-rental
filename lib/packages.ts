@@ -106,7 +106,6 @@ export const SOFT_PLAY: (Pkg & { subtitle: string })[] = [
     name: "Soft Play Deluxe Premium White Set",
     price: "$1000",
     subtitle: DELUXE,
-    image: "/images/sp-deluxe-white.jpg",
     lines: ["16x16", "White ball pit (5x5ft)", "1500 White Anti-bacterial balls", "White foam mats", "White fence", "Big Climb or slide balance", "2 hoppers", "2 cars", "Soft foam blocks", "Wooden white slide", "Up to 4 hours of fun", "Foam toy mushroom", "Bounce House (optional)"],
   },
   {

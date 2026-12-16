@@ -90,7 +90,6 @@ export const WHY = [
 
 export const GALLERY = [
   { src: "/images/hero.jpg", alt: "Pink soft play set by a window overlooking Manhattan" },
-  { src: "/images/sp-deluxe-white.jpg", alt: "White deluxe soft play set with a castle bounce house and balloons in a garden" },
   { src: "/images/sp-deluxe-pink.jpg", alt: "Pink deluxe soft play set in a hotel ballroom" },
   { src: "/images/bp-double-slide.jpg", alt: "White ball pit with a double slide" },
   { src: "/images/home-g1.jpg", alt: "White soft play set with a castle bounce house on a lawn" },
