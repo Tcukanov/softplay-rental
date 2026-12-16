@@ -13,6 +13,7 @@ export const metadata: Metadata = {
   description:
     "Soft play, ball pit & bounce house rentals for kids' parties in NYC & NJ. 5.0★ on Google. Ball pits from $349, soft play from $449. We deliver & set up.",
   alternates: { canonical: "/" },
+  other: { "business-profile-verification": "6Q0MedNFk2__LdcfWG8ftoXIb10HtvTeinNOBRTOqa8" },
 };
 
 // Marked review placeholders show only while developing; the live site never shows them.
