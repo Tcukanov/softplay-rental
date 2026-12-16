@@ -226,6 +226,7 @@ export default function Home() {
           </div>
         </div>
       </section>
+      <meta name="business-profile-verification" content="6Q0MedNFk2__LdcfWG8ftoXIb10HtvTeinNOBRTOqa8">
     </>
   );
 }
